@@ -1,0 +1,72 @@
+name: tbyt-sannhi
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tbyt}
+      POSTGRES_USER: ${POSTGRES_USER:-tbyt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tbyt_dev_password}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-tbyt}:${POSTGRES_PASSWORD:-tbyt_dev_password}@db:5432/${POSTGRES_DB:-tbyt}
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-to-a-long-random-string-32chars}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      APP_URL: ${APP_URL:-}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    profiles: ["tools"]
+    depends_on: [db]
+    ports:
+      - "8081:8080"
+
+  backup:
+    image: postgres:17-alpine
+    profiles: ["backup"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-tbyt}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-tbyt_dev_password}
+      PGDATABASE: ${POSTGRES_DB:-tbyt}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./backups:/backups
+    entrypoint: >
+      sh -c 'while true; do
+        f=/backups/tbyt_$$(date +%Y%m%d_%H%M).sql.gz;
+        pg_dump | gzip > $$f && echo "Backup $$f";
+        ls -1t /backups/tbyt_*.sql.gz | tail -n +15 | xargs -r rm -f;
+        sleep 86400; done'
+
+volumes:
+  pgdata:

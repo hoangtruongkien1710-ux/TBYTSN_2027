@@ -1,0 +1,1046 @@
+{
+  "id": "95fcadb5-f8d8-43ec-8b4d-98b6c781b94a",
+  "prevId": "cee4c011-fa67-4f13-a68b-77f148d57103",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.dang_nhap_sai": {
+      "name": "dang_nhap_sai",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "khoa_dang_nhap": {
+          "name": "khoa_dang_nhap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "thoi_gian": {
+          "name": "thoi_gian",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "dns_sai_idx": {
+          "name": "dns_sai_idx",
+          "columns": [
+            {
+              "expression": "khoa_dang_nhap",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thoi_gian",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.de_nghi_sua": {
+      "name": "de_nghi_sua",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "so_phieu": {
+          "name": "so_phieu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "thiet_bi_id": {
+          "name": "thiet_bi_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "khoa_id": {
+          "name": "khoa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tinh_trang_hong": {
+          "name": "tinh_trang_hong",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "muc_do_uu_tien": {
+          "name": "muc_do_uu_tien",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguoi_yeu_cau": {
+          "name": "nguoi_yeu_cau",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sdt_nguoi_yeu_cau": {
+          "name": "sdt_nguoi_yeu_cau",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_de_nghi": {
+          "name": "ngay_de_nghi",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tinh_trang_khao_sat": {
+          "name": "tinh_trang_khao_sat",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "phuong_an": {
+          "name": "phuong_an",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "don_vi_sua_chua": {
+          "name": "don_vi_sua_chua",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_bat_dau_sua": {
+          "name": "ngay_bat_dau_sua",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_hoan_thanh": {
+          "name": "ngay_hoan_thanh",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tien_do": {
+          "name": "tien_do",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Mới tạo'"
+        },
+        "tinh_trang_cuoi": {
+          "name": "tinh_trang_cuoi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bao_hanh_sau_sua": {
+          "name": "bao_hanh_sau_sua",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_bh_sau_sua": {
+          "name": "ngay_bh_sau_sua",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_het_bh_sau_sua": {
+          "name": "ngay_het_bh_sau_sua",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "noi_dung_sua": {
+          "name": "noi_dung_sua",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "chi_phi": {
+          "name": "chi_phi",
+          "type": "numeric(15, 0)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ghi_chu": {
+          "name": "ghi_chu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguoi_tao_id": {
+          "name": "nguoi_tao_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguoi_cap_nhat_id": {
+          "name": "nguoi_cap_nhat_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "dns_thiet_bi_idx": {
+          "name": "dns_thiet_bi_idx",
+          "columns": [
+            {
+              "expression": "thiet_bi_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "dns_khoa_idx": {
+          "name": "dns_khoa_idx",
+          "columns": [
+            {
+              "expression": "khoa_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "dns_tien_do_idx": {
+          "name": "dns_tien_do_idx",
+          "columns": [
+            {
+              "expression": "tien_do",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "de_nghi_sua_thiet_bi_id_thiet_bi_id_fk": {
+          "name": "de_nghi_sua_thiet_bi_id_thiet_bi_id_fk",
+          "tableFrom": "de_nghi_sua",
+          "tableTo": "thiet_bi",
+          "columnsFrom": [
+            "thiet_bi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "de_nghi_sua_khoa_id_khoa_id_fk": {
+          "name": "de_nghi_sua_khoa_id_khoa_id_fk",
+          "tableFrom": "de_nghi_sua",
+          "tableTo": "khoa",
+          "columnsFrom": [
+            "khoa_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "de_nghi_sua_nguoi_tao_id_users_id_fk": {
+          "name": "de_nghi_sua_nguoi_tao_id_users_id_fk",
+          "tableFrom": "de_nghi_sua",
+          "tableTo": "users",
+          "columnsFrom": [
+            "nguoi_tao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "de_nghi_sua_nguoi_cap_nhat_id_users_id_fk": {
+          "name": "de_nghi_sua_nguoi_cap_nhat_id_users_id_fk",
+          "tableFrom": "de_nghi_sua",
+          "tableTo": "users",
+          "columnsFrom": [
+            "nguoi_cap_nhat_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "de_nghi_sua_so_phieu_unique": {
+          "name": "de_nghi_sua_so_phieu_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "so_phieu"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ho_so_kiem_dinh": {
+      "name": "ho_so_kiem_dinh",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thiet_bi_id": {
+          "name": "thiet_bi_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tan_suat": {
+          "name": "tan_suat",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lan_kd": {
+          "name": "lan_kd",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_kd": {
+          "name": "ngay_kd",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ket_qua": {
+          "name": "ket_qua",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "link_giay_kd": {
+          "name": "link_giay_kd",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nam_kd": {
+          "name": "nam_kd",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_kd_tiep": {
+          "name": "ngay_kd_tiep",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "don_vi_kd": {
+          "name": "don_vi_kd",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ghi_chu": {
+          "name": "ghi_chu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguoi_cap_nhat_id": {
+          "name": "nguoi_cap_nhat_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "hskd_thiet_bi_idx": {
+          "name": "hskd_thiet_bi_idx",
+          "columns": [
+            {
+              "expression": "thiet_bi_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ngay_kd",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ho_so_kiem_dinh_thiet_bi_id_thiet_bi_id_fk": {
+          "name": "ho_so_kiem_dinh_thiet_bi_id_thiet_bi_id_fk",
+          "tableFrom": "ho_so_kiem_dinh",
+          "tableTo": "thiet_bi",
+          "columnsFrom": [
+            "thiet_bi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "ho_so_kiem_dinh_nguoi_cap_nhat_id_users_id_fk": {
+          "name": "ho_so_kiem_dinh_nguoi_cap_nhat_id_users_id_fk",
+          "tableFrom": "ho_so_kiem_dinh",
+          "tableTo": "users",
+          "columnsFrom": [
+            "nguoi_cap_nhat_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.khoa": {
+      "name": "khoa",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ma_khoa": {
+          "name": "ma_khoa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ten_khoa": {
+          "name": "ten_khoa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Hoạt động'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "khoa_ma_khoa_unique": {
+          "name": "khoa_ma_khoa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ma_khoa"
+          ]
+        },
+        "khoa_ten_khoa_unique": {
+          "name": "khoa_ten_khoa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ten_khoa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.nhat_ky": {
+      "name": "nhat_ky",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thoi_gian": {
+          "name": "thoi_gian",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "username": {
+          "name": "username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vai_tro": {
+          "name": "vai_tro",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hanh_dong": {
+          "name": "hanh_dong",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "doi_tuong": {
+          "name": "doi_tuong",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doi_tuong_id": {
+          "name": "doi_tuong_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "noi_dung": {
+          "name": "noi_dung",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "du_lieu_cu": {
+          "name": "du_lieu_cu",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "du_lieu_moi": {
+          "name": "du_lieu_moi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "nhat_ky_thoi_gian_idx": {
+          "name": "nhat_ky_thoi_gian_idx",
+          "columns": [
+            {
+              "expression": "thoi_gian",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.thiet_bi": {
+      "name": "thiet_bi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ma_tb": {
+          "name": "ma_tb",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ten_tb": {
+          "name": "ten_tb",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "khoa_id": {
+          "name": "khoa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nhom": {
+          "name": "nhom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model": {
+          "name": "model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "serial": {
+          "name": "serial",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hang_sx": {
+          "name": "hang_sx",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nuoc_sx": {
+          "name": "nuoc_sx",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nam_sx": {
+          "name": "nam_sx",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_su_dung": {
+          "name": "ngay_su_dung",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tinh_trang": {
+          "name": "tinh_trang",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Hoạt động bình thường'"
+        },
+        "tinh_trang_bh": {
+          "name": "tinh_trang_bh",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_bh": {
+          "name": "ngay_bh",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_het_bh": {
+          "name": "ngay_het_bh",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "don_vi_bh": {
+          "name": "don_vi_bh",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loai_kd": {
+          "name": "loai_kd",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Không cần kiểm định'"
+        },
+        "ngay_kd_cuoi": {
+          "name": "ngay_kd_cuoi",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ket_qua_kd": {
+          "name": "ket_qua_kd",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ngay_kd_tiep": {
+          "name": "ngay_kd_tiep",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguon_goc_tb": {
+          "name": "nguon_goc_tb",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Chưa xác định'"
+        },
+        "gia_tri": {
+          "name": "gia_tri",
+          "type": "numeric(15, 0)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nguon_von": {
+          "name": "nguon_von",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ghi_chu": {
+          "name": "ghi_chu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "thiet_bi_khoa_idx": {
+          "name": "thiet_bi_khoa_idx",
+          "columns": [
+            {
+              "expression": "khoa_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "thiet_bi_tinh_trang_idx": {
+          "name": "thiet_bi_tinh_trang_idx",
+          "columns": [
+            {
+              "expression": "tinh_trang",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "thiet_bi_kd_tiep_idx": {
+          "name": "thiet_bi_kd_tiep_idx",
+          "columns": [
+            {
+              "expression": "ngay_kd_tiep",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "thiet_bi_het_bh_idx": {
+          "name": "thiet_bi_het_bh_idx",
+          "columns": [
+            {
+              "expression": "ngay_het_bh",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "thiet_bi_khoa_id_khoa_id_fk": {
+          "name": "thiet_bi_khoa_id_khoa_id_fk",
+          "tableFrom": "thiet_bi",
+          "tableTo": "khoa",
+          "columnsFrom": [
+            "khoa_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "thiet_bi_ma_tb_unique": {
+          "name": "thiet_bi_ma_tb_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ma_tb"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "username": {
+          "name": "username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ho_ten": {
+          "name": "ho_ten",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "khoa_id": {
+          "name": "khoa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ten_khoa": {
+          "name": "ten_khoa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vai_tro": {
+          "name": "vai_tro",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'don_vi_su_dung'"
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Hoạt động'"
+        },
+        "phai_doi_mk": {
+          "name": "phai_doi_mk",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "mat_khau_cap": {
+          "name": "mat_khau_cap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_login": {
+          "name": "last_login",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "users_username_uq": {
+          "name": "users_username_uq",
+          "columns": [
+            {
+              "expression": "username",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "users_khoa_id_khoa_id_fk": {
+          "name": "users_khoa_id_khoa_id_fk",
+          "tableFrom": "users",
+          "tableTo": "khoa",
+          "columnsFrom": [
+            "khoa_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

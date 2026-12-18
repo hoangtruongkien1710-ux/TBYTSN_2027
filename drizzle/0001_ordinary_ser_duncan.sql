@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "mat_khau_cap" text;
