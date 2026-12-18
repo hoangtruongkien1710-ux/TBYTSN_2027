@@ -56,3 +56,5 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm
 - Bảng `lich_su_thiet_bi` (migration 0004, đã nạp dòng "Tiếp nhận" cho thiết bị hiện có). `lib/history.ts` → `recordKhoaHistory()`.
 - Ghi tự động khi: thêm thiết bị (Tiếp nhận), đổi khoa ở form sửa (có ô Ngày + Lý do điều chuyển), sửa hàng loạt trường Khoa.
 - Trang chi tiết thiết bị có panel "Lịch sử thiết bị" (khoa cũ → khoa mới, ngày, lý do, người ghi) tách khỏi dòng thời gian sửa chữa/kiểm định.
+
+- Hướng dẫn sử dụng (PDF, có ảnh minh hoạ): `docs/HUONG_DAN_SU_DUNG.pdf`.

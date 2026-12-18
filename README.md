@@ -34,3 +34,6 @@ npm run dev
 ```
 
 Sửa `src/db/schema.ts` → `npm run db:generate` → `npm run db:migrate`.
+
+## Tài liệu
+- [Hướng dẫn sử dụng (PDF)](docs/HUONG_DAN_SU_DUNG.pdf)
