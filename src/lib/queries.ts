@@ -1,7 +1,7 @@
 import 'server-only';
 import { aliasedTable, and, asc, count, desc, eq, gte, lte, sql, type SQL } from 'drizzle-orm';
 import { db } from '@/db/client';
-import { deNghiSua, hoSoKiemDinh, khoa, nhatKy, thietBi, users } from '@/db/schema';
+import { deNghiSua, hoSoKiemDinh, khoa, lichSuThietBi, nhatKy, thietBi, users } from '@/db/schema';
 import { deviceDefs, filterConds, inspectionDefs, repairDefs } from './filters';
 import type { SessionUser } from './session';
 import { daysFromToday } from './utils';
@@ -78,12 +78,16 @@ export async function getDevice(user: SessionUser, id: number) {
     .where(eq(thietBi.id, id));
   if (!r) return null;
   if (!user.isAdmin && r.d.khoa_id !== user.khoa_id) return null;
-  const [repairs, inspections, [{ n }]] = await Promise.all([
+  const [repairs, inspections, [{ n }], moves, khoaRows] = await Promise.all([
     db.select().from(deNghiSua).where(eq(deNghiSua.thiet_bi_id, id)).orderBy(desc(deNghiSua.ngay_de_nghi), desc(deNghiSua.id)),
     user.isAdmin ? db.select().from(hoSoKiemDinh).where(eq(hoSoKiemDinh.thiet_bi_id, id)).orderBy(desc(hoSoKiemDinh.ngay_kd)) : Promise.resolve([]),
     db.select({ n: count() }).from(hoSoKiemDinh).where(eq(hoSoKiemDinh.thiet_bi_id, id)),
+    db.select().from(lichSuThietBi).where(eq(lichSuThietBi.thiet_bi_id, id)).orderBy(desc(lichSuThietBi.ngay), desc(lichSuThietBi.id)),
+    db.select({ id: khoa.id, ten_khoa: khoa.ten_khoa }).from(khoa),
   ]);
-  return { ...r.d, ten_khoa: r.ten_khoa, repairs, inspections, inspectionCount: n };
+  const tenKhoa = new Map(khoaRows.map((k) => [k.id, k.ten_khoa]));
+  const history = moves.map((m) => ({ ...m, tu_khoa: m.tu_khoa_id ? tenKhoa.get(m.tu_khoa_id) ?? '' : '', den_khoa: tenKhoa.get(m.den_khoa_id) ?? '' }));
+  return { ...r.d, ten_khoa: r.ten_khoa, repairs, inspections, inspectionCount: n, history };
 }
 
 /** Danh sách rút gọn cho ô chọn thiết bị */

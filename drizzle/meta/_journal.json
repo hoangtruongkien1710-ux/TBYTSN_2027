@@ -29,6 +29,13 @@
       "when": 1797609154217,
       "tag": "0003_plain_mentallo",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797612014333,
+      "tag": "0004_jazzy_baron_strucker",
+      "breakpoints": true
     }
   ]
 }

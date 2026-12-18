@@ -51,3 +51,8 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm
 - Thử các trường hợp thường gặp: đăng nhập sai/khoá sau 5 lần, chưa đăng nhập, phân quyền khoa (không vào được Kiểm định/Cài đặt/Người dùng/Nhật ký, chỉ thấy dữ liệu khoa mình), thêm/sửa/xoá/sửa hàng loạt thiết bị, trùng mã, nhập sai năm/nguyên giá/chi phí, phiếu sửa chữa từ báo hỏng đến hoàn thành, link kiểm định `javascript:`, XSS trong mô tả, xuất Excel, tìm kiếm có ký tự đặc biệt.
 - Đã sửa: lỗi 500 với id không phải số, ngày sai, ký tự NUL, `%`/`_` khi tìm, năm/khoa báo cáo quá lớn; form đăng nhập vỡ bố cục và mất tên đăng nhập khi sai mật khẩu; chặn chuyển hướng `//x`, `/\x` sau đăng nhập.
 - Đã dọn tài khoản và dữ liệu thử. Đẩy mã nguồn lên GitHub (nhánh main).
+
+## Lịch sử thiết bị (điều chuyển khoa)
+- Bảng `lich_su_thiet_bi` (migration 0004, đã nạp dòng "Tiếp nhận" cho thiết bị hiện có). `lib/history.ts` → `recordKhoaHistory()`.
+- Ghi tự động khi: thêm thiết bị (Tiếp nhận), đổi khoa ở form sửa (có ô Ngày + Lý do điều chuyển), sửa hàng loạt trường Khoa.
+- Trang chi tiết thiết bị có panel "Lịch sử thiết bị" (khoa cũ → khoa mới, ngày, lý do, người ghi) tách khỏi dòng thời gian sửa chữa/kiểm định.

@@ -7,6 +7,7 @@ import { deNghiSua, hoSoKiemDinh, khoa, thietBi } from '@/db/schema';
 import { logAction } from '@/lib/audit';
 import { KET_QUA_KD, LOAI_KD } from '@/lib/constants';
 import { dateStr, int, money, oneOf, str } from '@/lib/form';
+import { recordKhoaHistory } from '@/lib/history';
 import { syncDeviceInspection } from '@/lib/inspection';
 import { requireAdmin } from '@/lib/session';
 import { getAllOptions, listCustomFields, parseCustomValues } from '@/lib/settings';
@@ -103,6 +104,8 @@ export async function saveDeviceAction(_: ActionResult | null, form: FormData): 
         });
       }
       row = (await syncDeviceInspection(tx, row.id)) ?? row;
+      if (!before) await recordKhoaHistory(tx, me, row.id, null, row.khoa_id, { ngay: dateStr(form, 'ngay_dieu_chuyen') ?? row.ngay_su_dung, lyDo: str(form, 'ly_do_dieu_chuyen') });
+      else if (before.khoa_id !== row.khoa_id) await recordKhoaHistory(tx, me, row.id, before.khoa_id, row.khoa_id, { ngay: dateStr(form, 'ngay_dieu_chuyen'), lyDo: str(form, 'ly_do_dieu_chuyen') });
       await logAction(me, id ? 'Cập nhật' : 'Thêm mới', 'thiet_bi', row.id, `${row.ma_tb} · ${row.ten_tb}`, before, row, tx);
       return row;
     });
@@ -217,6 +220,7 @@ export async function bulkUpdateDevicesAction(ids: number[], field: string, rawV
         const set: Record<string, unknown> = { ...patch, updated_at: new Date() };
         if (customKey) set.thong_tin_them = { ...before.thong_tin_them, [customKey]: customVal };
         let [row] = await tx.update(thietBi).set(set).where(eq(thietBi.id, id)).returning();
+        if (field === 'khoa_id' && before.khoa_id !== row.khoa_id) await recordKhoaHistory(tx, me, id, before.khoa_id, row.khoa_id, { lyDo: 'Điều chuyển hàng loạt' });
         if (field === 'loai_kd') row = (await syncDeviceInspection(tx, id)) ?? row;
         await logAction(me, 'Cập nhật hàng loạt', 'thiet_bi', id, `${row.ma_tb} · ${row.ten_tb}`, before, row, tx);
         done++;

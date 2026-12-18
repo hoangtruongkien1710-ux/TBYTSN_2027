@@ -21,6 +21,8 @@ export type DeviceConfig = {
 export function DeviceForm({ device, khoaList, config, onClose }: { device?: Device; khoaList: KhoaOpt[]; config: DeviceConfig; onClose: () => void }) {
   const d: Device = device ?? {};
   const [loaiKd, setLoaiKd] = useState(d.loai_kd ?? '');
+  const [khoaId, setKhoaId] = useState(String(d.khoa_id ?? ''));
+  const moved = Boolean(d.id) && khoaId !== '' && khoaId !== String(d.khoa_id);
   const tanSuat = useFormConfig().options.tan_suat;
   const hasHistory = (d.inspectionCount ?? 0) > 0;
   const T = (name: keyof ThietBi, label: string, opts: { type?: string; required?: boolean } = {}) => (
@@ -38,8 +40,15 @@ export function DeviceForm({ device, khoaList, config, onClose }: { device?: Dev
         {T('ma_tb', 'Mã thiết bị', { required: true })}
         {T('ten_tb', 'Tên thiết bị', { required: true })}
         <Field label="Khoa quản lý" required>
-          <Select name="khoa_id" value={d.khoa_id} required options={khoaList.map((k) => ({ value: k.id, label: k.ten_khoa }))} />
+          <Select name="khoa_id" value={d.khoa_id} required options={khoaList.map((k) => ({ value: k.id, label: k.ten_khoa }))} onChange={setKhoaId} />
         </Field>
+        {moved && (
+          <>
+            <Field label="Ngày điều chuyển"><input type="date" name="ngay_dieu_chuyen" /></Field>
+            <Field label="Lý do điều chuyển"><input name="ly_do_dieu_chuyen" /></Field>
+            <Note>Đổi khoa quản lý sẽ được ghi vào Lịch sử thiết bị. Bỏ trống ngày để lấy hôm nay.</Note>
+          </>
+        )}
         {T('nhom', 'Nhóm thiết bị')}
         {T('model', 'Model')}
         {T('serial', 'Số serial')}

@@ -170,3 +170,17 @@ export const truongTuyChinh = pgTable('truong_tuy_chinh', {
 
 export type TruongTuyChinh = typeof truongTuyChinh.$inferSelect;
 export type GiaTriDanhMuc = typeof giaTriDanhMuc.$inferSelect;
+
+/** Lịch sử thiết bị: tiếp nhận ban đầu và các lần điều chuyển giữa các khoa */
+export const lichSuThietBi = pgTable('lich_su_thiet_bi', {
+  id: serial('id').primaryKey(),
+  thiet_bi_id: integer('thiet_bi_id').notNull().references(() => thietBi.id, { onDelete: 'cascade' }),
+  loai: text('loai').notNull(), // 'Tiếp nhận' | 'Điều chuyển'
+  ngay: date('ngay', { mode: 'string' }).notNull(),
+  tu_khoa_id: integer('tu_khoa_id').references(() => khoa.id),
+  den_khoa_id: integer('den_khoa_id').notNull().references(() => khoa.id),
+  ly_do: text('ly_do'),
+  nguoi_id: integer('nguoi_id'),
+  nguoi: text('nguoi'),
+  created_at: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [index('lich_su_tb_idx').on(t.thiet_bi_id, t.ngay)]);

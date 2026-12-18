@@ -54,8 +54,26 @@ export default async function DeviceDetailPage({ params }: { params: Promise<{ i
             ]}
           />
         </div>
-        <div className="panel" style={{ alignSelf: 'start' }}>
-          <h3>Lịch sử ({events.length})</h3>
+        <div style={{ display: 'grid', gap: 16, alignSelf: 'start' }}>
+        <div className="panel">
+          <h3>Lịch sử thiết bị ({d.history.length})</h3>
+          {d.history.length === 0 && <div className="empty">Chưa có lịch sử</div>}
+          <div className="timeline">
+            {d.history.map((m) => (
+              <div className="tl-item" key={m.id}>
+                <div className="tl-date">{fmtDate(m.ngay)}</div>
+                <div className="tl-dot" />
+                <div className="tl-body">
+                  <b>{m.loai === 'Điều chuyển' ? 'Điều chuyển khoa' : 'Tiếp nhận'}</b>
+                  <div style={{ fontSize: 13 }}>{m.tu_khoa ? `${m.tu_khoa} → ${m.den_khoa}` : m.den_khoa}</div>
+                  {(m.ly_do || m.nguoi) && <div style={{ fontSize: 12, color: 'var(--text-2)' }}>{[m.ly_do, m.nguoi && `Người ghi: ${m.nguoi}`].filter(Boolean).join(' · ')}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="panel">
+          <h3>Sửa chữa và kiểm định ({events.length})</h3>
           {events.length === 0 && <div className="empty">Chưa có lịch sử sửa chữa hoặc kiểm định</div>}
           <div className="timeline">
             {events.map((e) => (
@@ -81,6 +99,7 @@ export default async function DeviceDetailPage({ params }: { params: Promise<{ i
               </div>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </>

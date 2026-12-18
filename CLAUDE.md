@@ -20,7 +20,7 @@ Next.js 16 App Router + TS · Tailwind v4 · Drizzle ORM (postgres-js) · Postgr
 - Next 16: KHÔNG bật cacheComponents (app render động). Docs Next nằm ở node_modules/next/dist/docs
 
 ## Cấu trúc
-- `src/db/schema.ts` bảng: khoa, users, thiet_bi, de_nghi_sua, ho_so_kiem_dinh, nhat_ky
+- `src/db/schema.ts` bảng: khoa, users, thiet_bi, de_nghi_sua, ho_so_kiem_dinh, lich_su_thiet_bi (điều chuyển khoa, ghi bằng lib/history.ts), nhat_ky
 - `src/lib/` session.ts (JWT, getSession/requireUser/requireAdmin), constants.ts (danh sách lựa chọn), utils.ts
 - `src/actions/*.ts` Server Actions; **luôn kiểm tra quyền ở đây**, ghi nhật ký qua `logAction()`
 - `src/app/(app)/` trang sau đăng nhập; `src/app/login`
