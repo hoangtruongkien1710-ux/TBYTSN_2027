@@ -36,6 +36,18 @@ async function main() {
     console.log('Đã chạy migration', file);
   }
   console.log('Migration hoàn tất.');
+
+  // Triển khai lần đầu (DB trống): tạo tài khoản admin nếu có ADMIN_PASSWORD
+  const adminPw = process.env.ADMIN_PASSWORD;
+  if (adminPw) {
+    const [{ n }] = await sql`select count(*)::int as n from users`;
+    if (n === 0) {
+      const { default: bcrypt } = await import('bcryptjs');
+      const hash = await bcrypt.hash(adminPw, 10);
+      await sql`insert into users (username, ten_khoa, vai_tro, password_hash, phai_doi_mk) values ('admin', 'Phòng vật tư', 'admin', ${hash}, true)`;
+      console.log('Đã tạo tài khoản admin (đăng nhập bằng "admin" và mật khẩu ADMIN_PASSWORD, nên đổi ngay).');
+    }
+  }
 }
 
 main()

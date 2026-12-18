@@ -37,3 +37,8 @@ Sửa `src/db/schema.ts` → `npm run db:generate` → `npm run db:migrate`.
 
 ## Tài liệu
 - [Hướng dẫn sử dụng (PDF)](docs/HUONG_DAN_SU_DUNG.pdf)
+
+## Triển khai trên Render
+1. Tạo PostgreSQL trên Render, copy **Internal Database URL**.
+2. Web Service (Docker) → Environment: `DATABASE_URL` (URL trên), `AUTH_SECRET` (chuỗi ngẫu nhiên >= 32 ký tự), `COOKIE_SECURE=true`, `ADMIN_PASSWORD` (mật khẩu admin lần đầu).
+3. Lần khởi động đầu tự chạy migration và tạo tài khoản `admin`. Hoặc dùng `render.yaml` (New → Blueprint).
