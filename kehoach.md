@@ -224,3 +224,11 @@ Mọi kiểm tra quyền làm ở **server** (Server Action / query), giao diệ
 - Phiếu sửa cũ có `ma_tb` không khớp thiết bị → nhập vẫn giữ, ghi cảnh báo.
 - Mật khẩu cũ được hash lại khi nhập; nên bắt đổi mật khẩu lần đầu.
 - Không đẩy `.env` và file Excel dữ liệu thật lên GitHub.
+
+## Việc còn lại sau khi deploy VPS (ghi 22/12/2026, chưa làm)
+- [ ] Sao lưu PostgreSQL hằng ngày trên VPS (compose có profile `backup`; bản VPS chưa bật) và tải bản sao về máy khác.
+- [ ] Tên miền + HTTPS: reverse proxy (Caddy) ở cổng 80/443, rồi đặt `COOKIE_SECURE=true`, `APP_URL=https://...`. Hiện chạy HTTP ở cổng 8088.
+- [ ] Tạo tài khoản cho từng khoa trên VPS (hiện chỉ có `admin`; dữ liệu mock đã nạp).
+- [ ] Gỡ khoá SSH dùng cho Claude khỏi máy chủ khi không cần Claude cập nhật hộ.
+- [ ] Đặt cụm mật khẩu cho khoá SSH của người dùng và sao lưu khoá ở nơi an toàn.
+- [ ] Dọn các cổng tường lửa thừa của aaPanel nếu gỡ hẳn aaPanel.

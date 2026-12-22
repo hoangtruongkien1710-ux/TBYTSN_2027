@@ -58,3 +58,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm
 - Trang chi tiết thiết bị có panel "Lịch sử thiết bị" (khoa cũ → khoa mới, ngày, lý do, người ghi) tách khỏi dòng thời gian sửa chữa/kiểm định.
 
 - Hướng dẫn sử dụng (PDF, có ảnh minh hoạ): `docs/HUONG_DAN_SU_DUNG.pdf`.
+
+## Triển khai VPS (22/12/2026)
+- VPS (AlmaLinux 8, 770MB RAM): chạy bằng Docker, app cổng 8088, ảnh build trên máy dev rồi gửi sang (xem `deploy/README.md`). Đã nạp dữ liệu mock (không có người dùng khoa).
+- Bảo mật: đăng nhập SSH bằng khoá, tắt mật khẩu, fail2ban. Việc còn lại ở cuối `kehoach.md`.
